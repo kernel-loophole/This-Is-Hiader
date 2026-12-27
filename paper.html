@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring &amp; Steering a Vision-Language Model | Zulqarnain Haider</title>
+<link rel="stylesheet" href="style1.css">
+<style>
+  .paper-wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+  .paper-wrap h1 { font-size: 26px; margin-bottom: 6px; }
+  .paper-meta { color: #6b7280; font-size: 14px; margin-bottom: 16px; }
+  .paper-actions a { display: inline-block; margin: 0 10px 10px 0; padding: 7px 14px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 14px; text-decoration: none; }
+  .paper-abstract { font-size: 15px; line-height: 1.65; color: #374151; margin: 14px 0 24px; }
+
+  .article { display: block; }
+  .slide { position: static; width: auto; height: auto; transform: none; display: block !important; padding: 0 !important;
+           margin: 0 0 22px; padding-bottom: 36px !important; border-bottom: 1px solid #e5e7eb;
+           color: #1e293b; font-family: Inter, system-ui, sans-serif; }
+  .slide:last-child { border-bottom: 0; }
+  .fig { max-width: 100%; }
+  @media (max-width: 800px) {
+    .grid2, .grid4, .slide div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+    table.t { display: block; overflow-x: auto; }
+  }
+  .slide h2 { font-size: 30px; margin: 0 0 6px; color: #14213d; font-weight: 800; letter-spacing: -.01em; }
+  .slide .sub { font-size: 20px; color: #475569; margin: 0 0 22px; }
+  .slide p { margin: 0; }
+  .card { background: #eef1f7; border-left: 6px solid #2563eb; border-radius: 6px; padding: 16px 22px; }
+  .card.teal { border-color: #0f766e; } .card.amber { border-color: #d97706; } .card.red { border-color: #dc2626; } .card.green { border-color: #16a34a; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; color: #14213d; }
+  .card h3 .n { color: #2563eb; }
+  .card p, .card li { font-size: 18px; line-height: 1.45; color: #334155; }
+  .pill { display: inline-block; font-size: 15px; padding: 3px 14px; border-radius: 20px; background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; height: fit-content; }
+  .pill.teal { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+  .fig { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  .fig img { max-width: 100%; max-height: 100%; display: block; }
+  .cap { font-size: 15px; color: #475569; margin-top: 8px; text-align: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .take { background: #14213d; color: #fff; border-radius: 8px; padding: 14px 22px; font-size: 19px; line-height: 1.4; }
+  .take b { color: #7dd3fc; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 17px; }
+  table.t th { background: #14213d; color: #fff; padding: 9px 10px; text-align: left; }
+  table.t td { padding: 8px 10px; border-bottom: 1px solid #dbe1ea; }
+  table.t tr:nth-child(even) td { background: #f3f5f9; }
+  .tag { font-size: 14px; color: #475569; }
+  .yes { color: #15803d; font-weight: 700; } .no { color: #b91c1c; font-weight: 700; }
+  .bar { height: 14px; border-radius: 7px; background: #dbe1ea; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #2563eb; }
+</style>
+</head>
+<body>
+<div class="paper-wrap">
+  <p><a href="index.html">&larr; Back to profile</a></p>
+  <h1>Monitoring &amp; Steering a Vision-Language Model through Its Internal Representations</h1>
+  <p class="paper-meta">Zulqarnain Haider &middot; University of Engineering and Technology (UET)</p>
+  <div class="paper-actions">
+    <a href="papers/vlm-steering-paper.pdf" download>Download Paper (PDF)</a>
+    <a href="papers/vlm-steering-slides.pptx" download>Download Slides (PPTX)</a>
+  </div>
+
+  <h2 class="section-title">Abstract</h2>
+  <p class="paper-abstract">
+    Vision language model Layer selection for steering usually based on the linear probe accuracy even when causal counterfactual affect at final answer token. We analyze horizontal and vertical correlations across layers of VLM on the CV-Bench 2D relations dataset. We use a linear probe with four group mirror pair activation patching which include magnitude matched and same class scene controls. Both probe decodability and casual steerability diverge. Above-chance classification of left-right spatial directions by linear probes at the final prompt token emerges early on, reaching peak performance in the middle layers. Regardless, mirror-pair activation patching across train-validation pairs creates virtually zero causal effect at the final prompt token up to mid-to-late layers. Signal recovery increases significantly at following layers before reaching maximum effectiveness by later layers. Representation steering directly traces this causal pathway. Sparse Autoencoder steering at middle layers cannot achieve left-to-right flip rates and experiences reduction under prompt paraphrases for right-to-left interventions. At later layers sparse autoencoder interventions achieve near-total flip accuracy across both horizontal directions on standard and paraphrased prompts, matching mirror-paired difference-of-means baselines. These findings show that counterfactual causal localization must guide layer selection for VLM steering.
+  </p>
+  <p class="paper-meta"><strong>Keywords:</strong> Vision-Language Models, Mechanistic Interpretability, Causal Localization, Activation Patching, Sparse Autoencoders, Activation Steering, Spatial Reasoning.</p>
+
+  <h2 class="section-title" id="slides">Full Presentation</h2>
+  <div class="article">
+
+<section class="slide">
+  <h2>Motivation: why do VLMs confuse left and right?</h2>
+  <p class="sub">A common shortcut picks the layer where a probe can read the answer. Readable does not mean controllable.</p>
+  <div class="fig" style="height:480px;"><img src="papers/figs/fig1.png" alt="Motivation figure"></div>
+</section>
+
+<section class="slide">
+  <h2>Research questions and takeaway</h2>
+  <p class="sub">Linear decodability &ne; causal steerability: localize causally, then choose the layer.</p>
+  <div style="display:grid;gap:18px;margin-top:10px;">
+    <div class="card"><h3><span class="n">RQ1</span> &middot; Localization</h3><p>Which decoder layers and token groups causally carry left/right relations?</p></div>
+    <div class="card teal"><h3><span class="n" style="color:#0f766e">RQ2</span> &middot; Steering depth</h3><p>Does Top-K SAE steering fail at Layer 12 but succeed at Layers 18 and 20?</p></div>
+    <div class="card amber"><h3><span class="n" style="color:#d97706">RQ3</span> &middot; Generalization</h3><p>Do the directions hold for new prompt wordings and both directions?</p></div>
+  </div>
+</section>
+
+<section class="slide" style="padding-top:36px;">
+  <h2>Related Work</h2>
+  <p class="sub" style="margin-bottom:14px;font-size:18px;">Spatial VLM evaluation, cross-modal information flow, linear activation steering, and sparse autoencoders</p>
+  <div class="grid2" style="gap:12px;">
+    <div class="card" style="padding:10px 18px;"><h3 style="font-size:19px;">Spatial Benchmarks <span class="tag">Refs. 1&ndash;4, 21&ndash;23</span></h3><p style="font-size:15px;"><span class="tag">Causal Loc.: No &middot; Real-Img Steer: No &middot; CLIP, BLIP, Cambrian-1</span><br>Exposes 2D spatial blind spots through behavioral benchmarks, without internal interventions.</p></div>
+    <div class="card teal" style="padding:10px 18px;"><h3 style="font-size:19px;">Cross-Modal Flow <span class="tag">Refs. 5&ndash;7, 19, 26&ndash;28</span></h3><p style="font-size:15px;"><span class="tag">Causal Loc.: Yes/Partial &middot; Real-Img Steer: Limited &middot; LLaVA, InstructBLIP, Qwen-VL, CLIP</span><br>Maps staged image&rarr;question&rarr;last flow, spatial attention, multimodal neurons; lacks mirror-pair SAE depth steering.</p></div>
+    <div class="card amber" style="padding:10px 18px;"><h3 style="font-size:19px;">Linear Steering <span class="tag">Refs. 8&ndash;11, 17&ndash;18, 24&ndash;25</span></h3><p style="font-size:15px;"><span class="tag">Causal Loc.: No &middot; Real-Img Steer: Text only &middot; LLaMA-1/2, Vicuna, Gemma-2</span><br>RepE, task arithmetic, ITI and CAA steer text concepts but risk off-target drift; AxBench shows SAEs lag linear baselines.</p></div>
+    <div class="card red" style="padding:10px 18px;"><h3 style="font-size:19px;">VLM SAEs <span class="tag">Refs. 12&ndash;16, 29&ndash;31</span></h3><p style="font-size:15px;"><span class="tag">Causal Loc.: No/Partial &middot; Real-Img Steer: Yes &middot; GPT-4, CLIP, LLaVA, Qwen2.5/3-VL</span><br>Top-K, CB-SAE, JSAE learn monosemantic features but lack spatial mirror-pair controls.</p></div>
+  </div>
+  <div class="card green" style="margin-top:12px;padding:12px 20px;background:#dcfce7;"><h3 style="font-size:21px;">THIS STUDY &mdash; Spatial Localization &amp; Steering &middot; Qwen2-VL-2B</h3><p style="font-size:16px;">28-layer probe and four-group mirror-pair localization with matched-recipe Layer 12 vs. Layer 18&ndash;20 SAE audit. <span class="yes">&#10003; Causal Loc.: Yes</span> &nbsp; <span class="yes">&#10003; Real-Img Steer: Yes</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>Method: from localization to steering</h2>
+  <div style="display:grid;grid-template-columns:5fr 7fr;gap:26px;margin-top:20px;">
+    <div style="display:grid;gap:12px;">
+      <div class="card"><h3><span class="n">01</span> &middot; Exact Mirror Counterfactuals</h3><p>Horizontally flip natural scenes to reverse left/right while holding object identity, scene context, and prompt constant.</p></div>
+      <div class="card"><h3><span class="n">02</span> &middot; 4-Group Activation Patching (Layers 0&ndash;27)</h3><p>Partition tokens into Image, Object-Name, Other Text, Final Prompt Token.</p></div>
+      <div class="card"><h3><span class="n">03</span> &middot; Matched-Recipe Top-K SAE Training</h3><p>Train identical 4&times; overcomplete Top-K SAEs.</p></div>
+      <div class="card"><h3><span class="n">04</span> &middot; Prefill-Only Residualized Steering</h3><p>Modify the final token only during the prefill pass (seq_len &gt; 1) while preserving the unmodeled residual.</p></div>
+    </div>
+    <div class="fig" style="height:540px;"><img src="papers/figs/fig2.png" alt="Method diagram"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Core Formulations: Recovery &amp; Steering</h2>
+  <p class="sub">Quantitative metrics for causal localization and prefill-only residualized SAE interventions</p>
+  <div class="card" style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;"><h3><span class="n">01</span> &middot; Fractional Logit Recovery</h3><span class="pill">How much answer flips</span></div>
+    <p style="margin-bottom:10px;">Measures how much of the model's answer flips when swapping in activations from the mirrored image (0 = no effect, 1 = full flip).</p>
+    <div class="fig" style="height:150px;"><img src="papers/figs/fig4.png" alt="Recovery formula"></div></div>
+  <div class="card teal"><div style="display:flex;justify-content:space-between;"><h3><span class="n" style="color:#0f766e">02</span> &middot; Residualized Single-Latent SAE Steering</h3><span class="pill teal">Nudge one feature safely</span></div>
+    <p style="margin-bottom:10px;">Modifies a single SAE feature during the prefill pass while preserving the unmodeled residual.</p>
+    <div class="fig" style="height:100px;"><img src="papers/figs/fig3.png" alt="Steering formula"></div></div>
+</section>
+
+<section class="slide">
+  <h2>Experimental Setup &amp; Leakage-Free Protocol</h2>
+  <p class="sub">Backbone configuration, leakage-free MD5 splits, evaluation prompts, and clean-model class priors</p>
+  <div class="grid4">
+    <div class="card"><h3><span class="n">01</span> &middot; Model</h3><p><b>Qwen2-VL-2B-Instruct</b></p><p class="tag" style="margin-top:8px;">ARCHITECTURE</p><p>28 layers &middot; d = 1536 &middot; float16</p><p class="tag" style="margin-top:8px;">RANDOM SEEDS</p><p>3 seeds: 42, 123, 456</p></div>
+    <div class="card teal"><h3><span class="n" style="color:#0f766e">02</span> &middot; Dataset &amp; MD5 Split</h3><p><b>CV-Bench 2D Relation</b> &mdash; 650 natural images (max 448px)</p><p style="margin-top:8px;">32&times;32 MD5 thumbnail hashing before mirroring for leakage-free splits</p></div>
+    <div class="card amber"><h3><span class="n" style="color:#d97706">03</span> &middot; Prompts</h3><p><b>Canonical</b> &middot; Template 0</p><p style="margin-top:8px;"><b>Held-out paraphrases</b> &middot; Templates 3 &amp; 4</p></div>
+    <div class="card red"><h3><span class="n" style="color:#dc2626">04</span> &middot; Clean Priors</h3><p>Strong baseline bias in clean-model accuracy</p></div>
+  </div>
+  <div class="grid2" style="margin-top:22px;">
+    <div class="card"><p class="tag">SPLIT</p>
+      <div style="display:flex;height:34px;border-radius:6px;overflow:hidden;margin:8px 0;color:#fff;font-size:15px;font-weight:700;line-height:34px;text-align:center;">
+        <div style="flex:60;background:#2563eb;">TRAIN 60%</div><div style="flex:20;background:#0f766e;">VAL 20%</div><div style="flex:20;background:#d97706;">TEST 20%</div></div>
+      <p>Train: 622 items &middot; Validation: 208 &middot; Test: 203</p></div>
+    <div class="card red"><p class="tag">CLEAN-MODEL ACCURACY</p>
+      <div style="display:grid;grid-template-columns:70px 1fr 60px;gap:6px 10px;align-items:center;font-size:17px;margin-top:6px;">
+        <span>left</span><div class="bar"><i style="width:84.9%"></i></div><b>84.9%</b>
+        <span>right</span><div class="bar"><i style="width:35.6%;background:#dc2626"></i></div><b>35.6%</b>
+        <span>above</span><div class="bar"><i style="width:86.7%"></i></div><b>86.7%</b>
+        <span>below</span><div class="bar"><i style="width:22.2%;background:#dc2626"></i></div><b>22.2%</b></div></div>
+  </div>
+  <p class="tag" style="margin-top:16px;font-size:15px;"><b>Fair Tuning &amp; Metrics:</b> Independent validation tuning of steering strength &alpha; (drift-capped on validation).</p>
+</section>
+
+<section class="slide">
+  <h2>Result 1: probes decode the relation early</h2>
+  <div style="display:grid;grid-template-columns:5fr 7fr;gap:24px;margin-top:14px;">
+    <div style="display:grid;gap:12px;">
+      <div class="card"><h3><span class="n">01</span> &middot; Horizontal (right vs. left, n = 156)</h3><ul style="margin:0;padding-left:20px;"><li>Rises above 50% chance at Layer 11 (62.2%)</li><li>Reaches 76.3% at Layer 12</li><li>Peaks at Layer 16 (84.6%)</li></ul></div>
+      <div class="card teal"><h3><span class="n" style="color:#0f766e">02</span> &middot; Vertical (below vs. above, n = 52)</h3><ul style="margin:0;padding-left:20px;"><li>Near chance at Layer 12 (55.8%)</li><li>Peaks at Layer 15 (82.7%)</li></ul></div>
+      <div class="card red"><h3>The Trap: Layer 12</h3><p>Based on probe accuracy alone, Layer 12 (76.3%) looks like an attractive steering target&mdash;yet causal patching proves otherwise.</p></div>
+    </div>
+    <div><div class="fig" style="height:380px;"><img src="papers/figs/fig7.png" alt="Probe accuracy curve"></div><p class="cap">Figure 2 &middot; 28-Layer Validation Probe Accuracy Curve</p></div>
+  </div>
+  <div class="take" style="margin-top:14px;"><b>Key Takeaway:</b> Final-token linear probes decode spatial relations early (L11&ndash;L16), but high probe accuracy does not guarantee causal steerability.</div>
+</section>
+
+<section class="slide">
+  <h2>Result 2: where the spatial signal sits</h2>
+  <div class="fig" style="height:330px;margin:14px 0;"><img src="papers/figs/fig5.png" alt="Patching recovery"></div>
+  <table class="t">
+    <tr><th style="width:110px;">Layers</th><th>Recovery (n = 42 pairs)</th></tr>
+    <tr><td><b>0&ndash;13</b></td><td>Image tokens 0.814&ndash;1.000; final token 0.000&ndash;0.008</td></tr>
+    <tr><td><b>14&ndash;16</b></td><td>Object names up to 0.439 (L14); other text 0.359 (L16)</td></tr>
+    <tr><td><b>16&ndash;20</b></td><td>Final token 0.301 (L16) &rarr; 0.656 (L18) &rarr; 0.929 (L20)</td></tr>
+  </table>
+  <p class="tag" style="margin-top:8px;font-size:15px;">Gaussian control &le; 0.084 (L0&ndash;L24). Same-class scene swap reaches 0.45&ndash;0.51, a generic class prior.</p>
+</section>
+
+<section class="slide">
+  <h2>Result 3: steering onset is at Layer 16</h2>
+  <div class="fig" style="height:360px;margin:14px 0;"><img src="papers/figs/fig6.png" alt="Steering specificity by layer"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;">
+    <div class="card red"><p><b>Layers 12&ndash;15</b><br>Specificity negative (&minus;0.082 to &minus;0.379), within random noise floor</p></div>
+    <div class="card green"><p><b>Layer 16</b><br>+1.199 (f = 0.25, 7.07&times; random max) and +2.442 (f = 0.50, 6.27&times;)</p></div>
+    <div class="card"><p><b>At f = 0.50</b><br>+3.811 at L18 and +6.246 at L21 (n = 30 validation scenes)</p></div>
+  </div>
+</section>
+
+<section class="slide" style="padding-top:36px;">
+  <h2>Result 4: Matched-Recipe SAE Steering (L12 vs. L18 &amp; L20)</h2>
+  <div style="display:grid;grid-template-columns:6fr 6fr;gap:20px;margin-top:10px;">
+    <div class="fig" style="height:400px;"><img src="papers/figs/fig8.png" alt="Steering flip rates"></div>
+    <div style="display:grid;gap:10px;align-content:start;">
+      <div class="card red" style="padding:10px 16px;"><h3 style="font-size:19px;">Layer 12 fails under fair drift-capped tuning</h3><p style="font-size:15px;"><b>left&rarr;right</b> (against prior): complete collapse (SAE 1.3&ndash;4.3%; Linear Probe &amp; Paired DoM 0.0%).<br><b>right&rarr;left</b>: SAE degrades across paraphrases (70.5% &rarr; 34.3% &rarr; 11.3%); random (46.2%) beats linear probe (26.9%).</p></div>
+      <div class="card green" style="padding:10px 16px;"><h3 style="font-size:19px;">Layers 18 &amp; 20 succeed and generalize</h3><p style="font-size:15px;"><b>L18 SAE:</b> right&rarr;left 89.7% / 88.9%; left&rarr;right 97.8% / 99.3% / 90.6%.<br><b>L20 SAE:</b> right&rarr;left 92.3% / 88.0%; left&rarr;right 98.9% / 98.0% / 80.2%.<br>Random direction stays low (0.0&ndash;25.0%).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Statistics and representation quality</h2>
+  <p class="sub" style="font-size:16px;">Table 4 (Summary). Canonical right&rarr;left paired comparisons between residualized Top-K SAE steering and supervised linear baselines at Layers 18 and 20. P<sub>Holm</sub> adjusts across five baseline comparisons per setting; P<sub>TOST</sub> tests equivalence within &plusmn;10 pts.</p>
+  <table class="t">
+    <tr><th>Layer / Direction</th><th>Prompt</th><th>SAE minus Baseline</th><th>Diff (pts)</th><th>95% CI</th><th>P<sub>raw</sub></th><th>P<sub>Holm</sub></th><th>P<sub>TOST</sub></th></tr>
+    <tr><td>L18 right&rarr;left</td><td>Canonical</td><td>Linear probe</td><td class="yes">+30.8</td><td>[+15.3, +50.0]</td><td>0.0004</td><td>0.0008</td><td>0.9954</td></tr>
+    <tr><td>L18 right&rarr;left</td><td>Canonical</td><td>Paired DoM</td><td>+11.5</td><td>[0.0, +23.1]</td><td>0.0892</td><td>0.0892</td><td>0.5840</td></tr>
+    <tr><td>L20 right&rarr;left</td><td>Canonical</td><td>Linear probe</td><td class="yes">+16.7</td><td>[+5.1, +30.8]</td><td>0.0008</td><td>0.0016</td><td>0.8644</td></tr>
+    <tr><td>L20 right&rarr;left</td><td>Canonical</td><td>Paired DoM</td><td class="no">&minus;10.3</td><td>[&minus;20.5, &minus;2.6]</td><td>0.0300</td><td>0.0300</td><td>0.5762</td></tr>
+  </table>
+  <div class="take" style="margin-top:26px;"><b>Key takeaway:</b> Residualized Top-K SAE steering significantly beats the linear probe on canonical right&rarr;left at both Layer 18 (+30.8 pts) and Layer 20 (+16.7 pts). Against Paired DoM, SAE trends ahead at L18 (+11.5 pts, n.s.) while Paired DoM wins at L20 (&minus;10.3 pts).</div>
+</section>
+
+<section class="slide">
+  <h2>Key Ablation Studies</h2>
+  <p class="sub">Hook timing, SAE recipe scale, direction supervision, and steering norm fraction.</p>
+  <div class="grid2" style="gap:20px;">
+    <div class="card"><h3><span class="n">1.</span> Hook Timing</h3><p>Multi-step decoding hooks collapse to 0.0% APS; prefill-only hooking eliminates collapse (0.0% spurious flips, 0.15 drift).</p></div>
+    <div class="card teal"><h3><span class="n" style="color:#0f766e">2.</span> SAE Capacity (L12)</h3><p>Doubling capacity (2&times;&rarr;4&times;) and tripling data still fails on left&rarr;right (4.3%) &mdash; layer depth causes failure.</p></div>
+    <div class="card amber"><h3><span class="n" style="color:#d97706">3.</span> Supervision</h3><p>Removing mirror-pair supervision drops canonical flips sharply (Unpaired CAA: 23.1% Canon, 0.0% P1 at L12).</p></div>
+    <div class="card red"><h3><span class="n" style="color:#dc2626">4.</span> Steering Magnitude</h3><p>f = 0.25&rarr;0.50 scales specificity positively from L16 onward (+2.12&rarr;+3.81 at L18), but worsens L12.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Limitations &amp; Future Work</h2>
+  <p class="sub">Scope constraints of 2B-scale SAE steering and concrete next steps for circuit-level generalization.</p>
+  <div class="grid2" style="gap:22px;">
+    <div style="display:grid;gap:12px;">
+      <h3 style="margin:0;color:#b91c1c;font-size:24px;">&#9888; Limitations</h3>
+      <div class="card red"><h3>1. Compact Backbone &amp; Priors</h3><p>Single compact backbone (Qwen2-VL-2B-Instruct) with strong clean priors (right 35.6%, below 22.2%).</p></div>
+      <div class="card red"><h3>2. Dead Latents &amp; Variance Gap</h3><p>Mixed SAEs show 98.4&ndash;98.9% dead latents and a train&ndash;val explained-variance gap (~0.989 vs. ~0.67).</p></div>
+      <div class="card red"><h3>3. Transfer &amp; Sample Constraints</h3><p>Moderate transfer on Paraphrase 2 (right&rarr;left 44&ndash;55%); mirroring can invert scene text; small vertical test set (n = 6&ndash;9).</p></div>
+    </div>
+    <div style="display:grid;gap:12px;">
+      <h3 style="margin:0;color:#15803d;font-size:24px;">&#8599; Future Work</h3>
+      <div class="card green"><h3>1. Larger VLMs &amp; Spatial Benchmarks</h3><p>Replicate on larger VLMs (e.g., Qwen2.5-VL-7B-Instruct) and additional benchmarks (e.g., What's Up).</p></div>
+      <div class="card green"><h3>2. Modality-Specific &amp; JumpReLU SAEs</h3><p>Train modality-specific / JumpReLU SAEs and build vertical counterfactuals to isolate spatial features.</p></div>
+      <div class="card green"><h3>3. Attention-Head Knockout</h3><p>Map the exact cross-modal spatial routing circuits.</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+</body>
+</html>
